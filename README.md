@@ -45,10 +45,10 @@ O site é hospedado via GitHub Pages com domínio personalizado e SSL automátic
 | **Hero** | Apresentação com imagem em tela cheia, parallax, partículas animadas e CTA |
 | **Sobre** | Biografia, experiência e diferenciais do advogado |
 | **Diferenciais** | 6 cards numerados com hover interativo |
-| **Serviços** | 3 principais áreas de atuação com ícones SVG |
+| **Serviços** | 6 áreas (aposentadoria urbana e rural, auxílio-doença, BPC/LOAS, salário-maternidade, benefício negado ou em análise, planejamento) |
 | **Atuação** | Fotos do advogado com inscrição na OAB e área de atuação, sem divulgar resultados de processos nem dados de clientes |
 | **FAQ** | Accordion acessível com 6 perguntas frequentes |
-| **Contato** | Formulário integrado ao WhatsApp + informações de contato |
+| **Contato** | Formulário curto integrado ao WhatsApp, telefone e e-mail clicáveis e aviso contra golpes |
 
 ### Funcionalidades técnicas
 
@@ -98,7 +98,8 @@ Nenhuma biblioteca JavaScript (jQuery, Bootstrap, etc.). Todo o código é Vanil
 ### SEO
 
 - `<title>`, `<meta description>`, `<link rel="canonical">`
-- Open Graph completo (og:type, og:url, og:title, og:description, og:image com URL absoluta)
+- Open Graph completo (og:type, og:locale, og:url, og:title, og:description e og:image 1200×630 com URL absoluta)
+- SEO local: cidade (São Mateus/ES) no título, no h1, na descrição e no JSON-LD (`address` e `areaServed`)
 - Twitter Card (summary_large_image)
 - Schema.org JSON-LD com `LegalService` e `Person`
 - `sitemap.xml` e `robots.txt`
@@ -131,6 +132,7 @@ esli-silva-landing/
 │   └── TECHNICAL.md    # Documentação técnica detalhada
 └── img/
     ├── logo.png            # Logo do escritório (512×512px, ~40 KB)
+    ├── og-image.jpg        # Prévia ao compartilhar o link: foto, nome, cidade e OAB (1200×630px)
     ├── perfil.jpeg         # Foto de perfil: fundo da hero e seção Sobre (1024×1280px)
     ├── prova-social-1.jpeg # Foto do advogado, seção Atuação (816×1232px)
     └── prova-social-2.jpeg # Foto do advogado, seção Atuação (1024×1280px)

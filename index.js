@@ -160,11 +160,12 @@ contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
 
     const nome = contactForm.nome.value.trim();
-    const email = contactForm.email.value.trim();
-    const telefone = contactForm.telefone.value.trim();
+    const email = contactForm.email.value.trim(); // opcional
     const mensagem = contactForm.mensagem.value.trim();
 
-    const texto = `Olá Dr. Esli! Meu nome é *${nome}*.\n\n📧 Email: ${email}\n📞 Telefone: ${telefone}\n\n📋 Mensagem:\n${mensagem}`;
+    // O telefone não é pedido: a mensagem chega pelo WhatsApp com o número de quem enviou
+    const linhaEmail = email ? `\n\n📧 E-mail: ${email}` : '';
+    const texto = `Olá Dr. Esli! Meu nome é *${nome}*.\n\n📋 Meu caso:\n${mensagem}${linhaEmail}`;
     // api.whatsapp.com direto: o redirecionamento do wa.me troca os emojis por "�"
     const urlWhatsApp = `https://api.whatsapp.com/send?phone=5527999248019&text=${encodeURIComponent(texto)}`;
 

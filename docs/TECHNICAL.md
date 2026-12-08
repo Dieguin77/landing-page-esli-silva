@@ -220,8 +220,8 @@ Tipos escolhidos:
 
 ```html
 <link rel="canonical" href="https://eslisilvaadvocacia.com.br/">
-<meta property="og:image" content="https://eslisilvaadvocacia.com.br/img/logo.png">
-<meta name="twitter:image" content="https://eslisilvaadvocacia.com.br/img/logo.png">
+<meta property="og:image" content="https://eslisilvaadvocacia.com.br/img/og-image.jpg">
+<meta name="twitter:image" content="https://eslisilvaadvocacia.com.br/img/og-image.jpg">
 ```
 
 `og:image` e `twitter:image` usam URLs absolutas, necessário para que redes sociais consigam buscar a imagem.

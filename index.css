@@ -278,6 +278,18 @@ img {
     position: relative;
 }
 
+/* Cargo e cidade dentro do h1 (ajuda o Google a entender a página) */
+.hero-role {
+    display: block;
+    font-family: var(--fonte-principal);
+    font-size: 1.3rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--cor-destaque);
+    margin-top: 0.8rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.6);
+}
+
 /* Profissão - subtítulo */
 .hero-profession {
     font-size: 1.4rem;
@@ -635,6 +647,26 @@ img {
 
 .contato-item p {
     color: var(--cor-texto-claro);
+}
+
+.contato-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contato-item a:hover {
+    color: var(--cor-secundaria);
+}
+
+.aviso-golpe {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    background: #fff8e1;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 10px;
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    line-height: 1.6;
 }
 
 .contato-form {
@@ -1232,6 +1264,11 @@ img {
         letter-spacing: 1px;
     }
 
+    .hero-role {
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+    }
+
     .hero-profession {
         font-size: 1.1rem;
         margin-bottom: 2rem;
@@ -1465,6 +1502,11 @@ img {
         letter-spacing: 1px;
     }
 
+    .hero-role {
+        font-size: 0.95rem;
+        letter-spacing: 0.5px;
+    }
+
     .hero-profession {
         font-size: 0.95rem;
         margin-bottom: 1.8rem;
@@ -1600,6 +1642,11 @@ img {
         letter-spacing: 0;
     }
 
+    .hero-role {
+        font-size: 0.85rem;
+        letter-spacing: 0;
+    }
+
     .hero-profession {
         font-size: 0.85rem;
         margin-bottom: 1.5rem;
@@ -1673,6 +1720,13 @@ img {
         height: 38px;
         bottom: 75px;
         right: 12px;
+    }
+}
+
+/* Telas baixas: o indicador de rolagem cobriria o botão do WhatsApp */
+@media (max-height: 760px) {
+    .scroll-indicator {
+        display: none;
     }
 }
 
