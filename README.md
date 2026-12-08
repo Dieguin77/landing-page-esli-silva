@@ -46,7 +46,7 @@ O site é hospedado via GitHub Pages com domínio personalizado e SSL automátic
 | **Sobre** | Biografia, experiência e diferenciais do advogado |
 | **Diferenciais** | 6 cards numerados com hover interativo |
 | **Serviços** | 3 principais áreas de atuação com ícones SVG |
-| **Resultados** | Galeria de provas sociais (decisões judiciais reais) |
+| **Atuação** | Fotos do advogado com inscrição na OAB e área de atuação, sem divulgar resultados de processos nem dados de clientes |
 | **FAQ** | Accordion acessível com 6 perguntas frequentes |
 | **Contato** | Formulário integrado ao WhatsApp + informações de contato |
 
@@ -132,8 +132,8 @@ esli-silva-landing/
 └── img/
     ├── logo.png            # Logo do escritório (512×512px, ~40 KB)
     ├── perfil.jpeg         # Foto de perfil: fundo da hero e seção Sobre (1024×1280px)
-    ├── prova-social-1.jpeg # Prova de resultado 1 (816×1232px)
-    └── prova-social-2.jpeg # Prova de resultado 2 (1024×1280px)
+    ├── prova-social-1.jpeg # Foto do advogado, seção Atuação (816×1232px)
+    └── prova-social-2.jpeg # Foto do advogado, seção Atuação (1024×1280px)
 ```
 
 ---

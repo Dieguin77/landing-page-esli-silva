@@ -577,7 +577,6 @@ img {
     overflow: hidden;
     box-shadow: var(--sombra-media);
     transition: var(--transicao);
-    cursor: pointer;
 }
 
 .prova-card:hover {
