@@ -18,8 +18,8 @@ Single-page application (SPA) estática
 
 A escolha de HTML/CSS/JS Vanilla foi intencional para:
 - **Deploy imediato** sem configuração de build (Vite, Webpack, etc.)
-- **Performance máxima** — zero JavaScript de framework no bundle
-- **Portabilidade** — funciona em qualquer servidor estático
+- **Performance máxima:** zero JavaScript de framework no bundle
+- **Portabilidade:** funciona em qualquer servidor estático
 - **Manutenibilidade** para cliente não-técnico alterar textos diretamente no HTML
 
 ---
@@ -74,10 +74,10 @@ Todas as constantes de design estão em `:root`:
 ### Convenção de nomenclatura CSS
 
 Classes em português seguindo a identidade do projeto:
-- `.sobre-content`, `.servico-card`, `.diferencial-item` — componentes de seção
-- `.section-title`, `.section-subtitle` — elementos tipográficos reutilizáveis
-- `.btn-hero-cta`, `.btn-submit`, `.btn-contato` — botões por contexto
-- `.sr-only`, `.skip-link` — utilitários de acessibilidade
+- `.sobre-content`, `.servico-card`, `.diferencial-item`: componentes de seção
+- `.section-title`, `.section-subtitle`: elementos tipográficos reutilizáveis
+- `.btn-hero-cta`, `.btn-submit`, `.btn-contato`: botões por contexto
+- `.sr-only`, `.skip-link`: utilitários de acessibilidade
 
 ---
 
@@ -86,10 +86,10 @@ Classes em português seguindo a identidade do projeto:
 O JS é organizado em módulos funcionais, sem classes, sem estado global desnecessário:
 
 ```
-1. Seletores (DOM queries — tudo cacheado no topo)
+1. Seletores (DOM queries, tudo cacheado no topo) e preferência prefers-reduced-motion
 2. Menu Mobile (toggle, fechar ao clicar fora, ARIA)
-3. onScroll() — handler único e passivo para todos os eventos de scroll:
-   ├── Header shrink
+3. onScroll(): handler único e passivo para todos os eventos de scroll:
+   ├── Header shrink (classe .scrolled)
    ├── Active nav link
    ├── Scroll-to-top button visibility
    ├── Scroll indicator fade
@@ -118,7 +118,10 @@ O formulário coleta os dados, codifica em URL e abre o WhatsApp:
 
 ```javascript
 const texto = `Olá Dr. Esli! Meu nome é *${nome}*.\n\n...`;
-window.open(`https://wa.me/5527999248019?text=${encodeURIComponent(texto)}`, '_blank');
+// api.whatsapp.com direto: o redirecionamento do wa.me troca emojis por "�"
+const urlWhatsApp = `https://api.whatsapp.com/send?phone=5527999248019&text=${encodeURIComponent(texto)}`;
+const janela = window.open(urlWhatsApp, '_blank');
+if (!janela) location.href = urlWhatsApp; // aba bloqueada: abre na mesma aba, sem apagar o formulário
 ```
 
 Vantagens:
@@ -210,8 +213,8 @@ JSON-LD no `<head>` com `@graph`:
 ```
 
 Tipos escolhidos:
-- `LegalService` — reconhecido pelo Google para escritórios jurídicos
-- `Person` — para o advogado como profissional individual
+- `LegalService`: reconhecido pelo Google para escritórios jurídicos
+- `Person`: para o advogado como profissional individual
 
 ### Metadados completos
 
@@ -221,7 +224,7 @@ Tipos escolhidos:
 <meta name="twitter:image" content="https://eslisilvaadvocacia.com.br/img/logo.png">
 ```
 
-`og:image` e `twitter:image` usam URLs absolutas — necessário para que redes sociais consigam buscar a imagem.
+`og:image` e `twitter:image` usam URLs absolutas, necessário para que redes sociais consigam buscar a imagem.
 
 ---
 
@@ -232,7 +235,7 @@ Tipos escolhidos:
 | Sem framework JS | Sem overhead, deploy imediato, cliente sem node instalado |
 | WhatsApp em vez de e-mail | Taxa de conversão maior, sem backend, sem spam |
 | Fontes via CDN (Google Fonts) | Facilidade, com `display=swap` para evitar FOIT |
-| CSS single file | Projeto pequeno — split não traz benefício real |
+| CSS single file | Projeto pequeno, split não traz benefício real |
 | Scroll passivo (`passive: true`) | Não bloqueia o thread principal |
 | `--transicao` com propriedades específicas | Evita o custo de animar todas as propriedades (`all`) |
 | `<nav>` para footer links | Semântica correta para navegação secundária |

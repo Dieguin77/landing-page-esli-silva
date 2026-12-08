@@ -82,7 +82,8 @@ img {
 }
 
 .logo img {
-    height: 60px; /* Altura do logo */ /* Mantém proporção */
+    height: 60px; /* Altura do logo */
+    width: auto; /* Mantém proporção */
     border-radius: 10px; /* Bordas arredondadas */
 }
 
@@ -105,21 +106,6 @@ img {
     color: var(--cor-secundaria);
 }
 
-.nav-menu a::after {
-    content: '';
-    position: absolute;
-    bottom: -5px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--cor-secundaria);
-    transition: var(--transicao);
-}
-
-.nav-menu a:hover::after {
-    width: 100%;
-}
-
 .btn-contato {
     background: var(--cor-secundaria);
     color: var(--cor-branco) !important;
@@ -132,10 +118,6 @@ img {
     background: var(--cor-primaria);
     transform: translateY(-2px);
     box-shadow: var(--sombra-media);
-}
-
-.btn-contato::after {
-    display: none;
 }
 
 .menu-toggle {
@@ -173,8 +155,13 @@ img {
     color: var(--cor-secundaria);
 }
 
-.nav-menu a.active::after {
-    width: 100%;
+/* Header compacto depois de rolar a página (classe aplicada pelo index.js) */
+.header.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header.scrolled .navbar {
+    padding: 0.5rem 0;
 }
 
 /* Hero Section - Visual Premium */
@@ -445,18 +432,6 @@ img {
     box-shadow: var(--sombra-media);
 }
 
-.sobre-image::before {
-    content: '';
-    position: absolute;
-    top: -20px;
-    left: -20px;
-    width: 100px;
-    height: 100px;
-    background: var(--cor-secundaria);
-    border-radius: 20px;
-    z-index: -1;
-}
-
 .sobre-image img {
     width: 100%;
     height: auto;
@@ -469,26 +444,10 @@ img {
     color: var(--cor-primaria);
     margin-bottom: 1.5rem;
     position: relative;
-    padding-bottom: 1rem;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 80px;
-    height: 4px;
-    background: var(--cor-secundaria);
 }
 
 .section-title.center {
     text-align: center;
-}
-
-.section-title.center::after {
-    left: 50%;
-    transform: translateX(-50%);
 }
 
 .section-subtitle {
@@ -563,22 +522,6 @@ img {
     box-shadow: var(--sombra-leve);
     position: relative;
     overflow: hidden;
-}
-
-.servico-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-destaque));
-    transform: scaleX(0);
-    transition: var(--transicao);
-}
-
-.servico-card:hover::before {
-    transform: scaleX(1);
 }
 
 .servico-card:hover {
@@ -770,6 +713,7 @@ img {
 
 .footer-logo img {
     height: 50px;
+    width: auto; /* Mantém proporção (o HTML declara 120x120) */
     margin-bottom: 1rem;
     border-radius: 10px;
 }
@@ -926,10 +870,6 @@ img {
     color: var(--cor-branco);
     position: relative;
     z-index: 1;
-}
-
-.diferenciais .section-title::after {
-    background: var(--cor-secundaria);
 }
 
 .diferenciais-grid {
@@ -1185,6 +1125,11 @@ img {
     outline-offset: 3px;
 }
 
+/* Seções que recebem foco pelo JS ao navegar por âncora (não são interativas) */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
 
 /* Responsividade */
 
@@ -1233,15 +1178,18 @@ img {
         padding: 0 20px;
     }
 
+    /* Posicionado em relação ao header fixo: acompanha a altura dele (normal ou compacto) */
     .nav-menu {
-        position: fixed;
+        position: absolute;
         left: -100%;
-        top: 80px;
+        top: 100%;
         flex-direction: column;
         background: var(--cor-branco);
         width: 100%;
         text-align: center;
-        transition: var(--transicao);
+        /* visibility esconde o menu fechado do teclado e do leitor de tela */
+        visibility: hidden;
+        transition: var(--transicao), visibility 0.3s;
         box-shadow: var(--sombra-media);
         padding: 2rem 0;
         gap: 0;
@@ -1260,6 +1208,7 @@ img {
 
     .nav-menu.active {
         left: 0;
+        visibility: visible;
     }
 
     .menu-toggle {
@@ -1319,24 +1268,12 @@ img {
         margin: 0 auto;
     }
 
-    .sobre-image::before {
-        width: 60px;
-        height: 60px;
-        top: -10px;
-        left: -10px;
-    }
-
     .sobre-text {
         text-align: center;
     }
 
     .section-title {
         font-size: 1.8rem;
-    }
-
-    .section-title::after {
-        left: 50%;
-        transform: translateX(-50%);
     }
 
     .sobre-description {
@@ -1414,9 +1351,13 @@ img {
         font-size: 0.95rem;
     }
 
+    /* O espaçamento fica no parágrafo: com max-height 0 a resposta fechada some por inteiro */
     .faq-answer {
-        padding: 0 1.2rem 1rem;
         font-size: 0.9rem;
+    }
+
+    .faq-answer p {
+        padding: 0 1.2rem 1rem;
     }
 
     /* Contato */
@@ -1562,7 +1503,6 @@ img {
 
     .section-title {
         font-size: 1.6rem;
-        padding-bottom: 0.8rem;
     }
 
     .section-subtitle {
@@ -1827,8 +1767,37 @@ img {
   text-decoration: underline;
 }
 
+/* Movimento reduzido: respeita a preferência do sistema do visitante */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-particles {
+        display: none;
+    }
+}
+
 /* Impressão */
 @media print {
+    /* O index.js esconde esses blocos até entrarem na tela; no papel eles precisam aparecer */
+    .servico-card,
+    .prova-card,
+    .sobre-content,
+    .contato-content {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
     .header,
     .whatsapp-float,
     .scroll-top,

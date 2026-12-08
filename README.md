@@ -1,4 +1,4 @@
-# Dr. Esli Silva — Landing Page Profissional
+# Dr. Esli Silva | Landing Page Profissional
 
 > Site institucional para advogado especialista em Direito Previdenciário, desenvolvido com HTML5, CSS3 e JavaScript Vanilla.
 
@@ -32,7 +32,7 @@
 
 ## Visão Geral
 
-Landing page de alto impacto para o Dr. Esli Silva, advogado com mais de 7 anos de atuação em Direito Previdenciário. O projeto foi desenvolvido do zero com foco em conversão, performance e acessibilidade — sem dependências externas, sem frameworks, sem overhead desnecessário.
+Landing page de alto impacto para o Dr. Esli Silva, advogado com mais de 7 anos de atuação em Direito Previdenciário. O projeto foi desenvolvido do zero com foco em conversão, performance e acessibilidade: sem dependências externas, sem frameworks, sem overhead desnecessário.
 
 O site é hospedado via GitHub Pages com domínio personalizado e SSL automático.
 
@@ -76,7 +76,7 @@ Nenhuma biblioteca JavaScript (jQuery, Bootstrap, etc.). Todo o código é Vanil
 - `<link rel="preconnect">` e `<link rel="dns-prefetch">` para o CDN de fontes
 - `loading="lazy"` em todas as imagens abaixo da dobra
 - `font-display: swap` via parâmetro Google Fonts (sem FOIT)
-- Script com `defer` — não bloqueia a renderização
+- Script com `defer`, que não bloqueia a renderização
 - CSS custom properties para reutilização sem duplicação
 - Listener de scroll com `{ passive: true }` (não bloqueia o thread principal)
 - Único handler de scroll consolidando 5 listeners independentes
@@ -92,7 +92,8 @@ Nenhuma biblioteca JavaScript (jQuery, Bootstrap, etc.). Todo o código é Vanil
 - Imagens decorativas com `alt=""` e imagens de conteúdo com descrição real
 - Formulário com `<label class="sr-only">` + `for/id` + `autocomplete`
 - `:focus-visible` com outline dourado visível
-- Skip-link que aparece ao focar via teclado
+- Skip-link que aparece ao focar via teclado e leva o foco ao conteúdo
+- Respeita `prefers-reduced-motion`: sem parallax, partículas nem animações para quem pede menos movimento
 
 ### SEO
 
@@ -129,9 +130,8 @@ esli-silva-landing/
 ├── docs/
 │   └── TECHNICAL.md    # Documentação técnica detalhada
 └── img/
-    ├── logo.png            # Logo do escritório (3532×3532px — comprimir antes de deploy)
-    ├── perfil.jpeg         # Foto de perfil — hero background (1024×1280px)
-    ├── sobre.jpeg          # Foto da seção Sobre (1024×1280px)
+    ├── logo.png            # Logo do escritório (512×512px, ~40 KB)
+    ├── perfil.jpeg         # Foto de perfil: fundo da hero e seção Sobre (1024×1280px)
     ├── prova-social-1.jpeg # Prova de resultado 1 (816×1232px)
     └── prova-social-2.jpeg # Prova de resultado 2 (1024×1280px)
 ```
@@ -148,8 +148,8 @@ Metas de Core Web Vitals para este projeto:
 | CLS | < 0,1 | `width`/`height` em todas as imagens |
 | FID / INP | < 100ms | JS sem bloqueio, scroll `passive` |
 
-> **Nota:** O `logo.png` (271KB) deve ser comprimido antes de deploy em produção.
-> Utilize [TinyPNG](https://tinypng.com) ou converta para SVG se o logo for vetorial.
+> **Nota:** o `logo.png` foi reduzido de 3532×3532px (271 KB) para 512×512px (~40 KB).
+> Se houver a versão vetorial do logo, o SVG fica ainda mais leve.
 
 ---
 
@@ -157,7 +157,7 @@ Metas de Core Web Vitals para este projeto:
 
 O projeto segue as diretrizes WCAG 2.1 nível AA:
 
-- **Contraste:** Texto principal em `#333` sobre branco (contraste 10:1) e `#666` sobre branco (5.74:1 — passa AA)
+- **Contraste:** Texto principal em `#333` sobre branco (contraste 10:1) e `#666` sobre branco (5.74:1, passa AA)
 - **Navegação por teclado:** Tab, Enter e Espaço funcionam em todos os elementos interativos
 - **Skip-link:** Visível ao focar, leva direto ao `<main>`
 - **Leitores de tela:** ARIA completo em menus, accordion FAQ e formulário
@@ -240,7 +240,7 @@ As variáveis CSS estão em `index.css`:
 ## Melhorias Futuras
 
 - [ ] Integração com Google Analytics 4
-- [ ] Compressão do `logo.png` ou migração para SVG
+- [ ] Migração do logo para SVG
 - [ ] Blog de artigos jurídicos (Direito Previdenciário)
 - [ ] Sistema de agendamento online (Cal.com ou Calendly embed)
 - [ ] Chat ao vivo (Tawk.to ou similar)
@@ -262,7 +262,7 @@ Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais
 
 **Desenvolvido por:** [Diego Batista](https://diegodev.dev.br)
 
-**Cliente:** Dr. Esli Silva — Advogado Previdenciário ([OAB/ES Nº 36.432](https://www.oab.org.br))
+**Cliente:** Dr. Esli Silva, Advogado Previdenciário ([OAB/ES Nº 36.432](https://www.oab.org.br))
 
 ---
 
